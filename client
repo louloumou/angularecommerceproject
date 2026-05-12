@@ -1,0 +1,3006 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "project": {
+    "name": "angularecommerce"
+  },
+  "apps": [
+    {
+      "root": "src",
+      "outDir": "dist",
+      "assets": [
+        "assets",
+        "favicon.ico"
+      ],
+      "index": "index.html",
+      "main": "main.ts",
+      "polyfills": "polyfills.ts",
+      "test": "test.ts",
+      "tsconfig": "tsconfig.app.json",
+      "testTsconfig": "tsconfig.spec.json",
+      "prefix": "app",
+      "styles": [
+        "styles.scss"
+      ],
+      "scripts": [],
+      "environmentSource": "environments/environment.ts",
+      "environments": {
+        "dev": "environments/environment.ts",
+        "prod": "environments/environment.prod.ts"
+      }
+    }
+  ],
+  "e2e": {
+    "protractor": {
+      "config": "./protractor.conf.js"
+    }
+  },
+  "lint": [
+    {
+      "project": "src/tsconfig.app.json",
+      "exclude": "**/node_modules/**"
+    },
+    {
+      "project": "src/tsconfig.spec.json",
+      "exclude": "**/node_modules/**"
+    },
+    {
+      "project": "e2e/tsconfig.e2e.json",
+      "exclude": "**/node_modules/**"
+    }
+  ],
+  "test": {
+    "karma": {
+      "config": "./karma.conf.js"
+    }
+  },
+  "defaults": {
+    "styleExt": "scss",
+    "component": {}
+  }
+}
+
+# Editor configuration, see http://editorconfig.org
+root = true
+
+[*]
+charset = utf-8
+indent_style = space
+indent_size = 2
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.md]
+max_line_length = off
+trim_trailing_whitespace = false
+
+# See http://help.github.com/ignore-files/ for more about ignoring files.
+
+# compiled output
+/dist
+/dist-server
+/tmp
+/out-tsc
+
+# dependencies
+/node_modules
+
+# IDEs and editors
+/.idea
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# IDE - VSCode
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# misc
+/.sass-cache
+/connect.lock
+/coverage
+/libpeerconnection.log
+npm-debug.log
+yarn-error.log
+testem.log
+/typings
+
+# e2e
+/e2e/*.js
+/e2e/*.map
+
+# System Files
+.DS_Store
+Thumbs.db
+
+import { AppPage } from './app.po';
+
+describe('angular-amazono App', () => {
+  let page: AppPage;
+
+  beforeEach(() => {
+    page = new AppPage();
+  });
+
+  it('should display welcome message', () => {
+    page.navigateTo();
+    expect(page.getParagraphText()).toEqual('Welcome to app!');
+  });
+});
+
+import { browser, by, element } from 'protractor';
+
+export class AppPage {
+  navigateTo() {
+    return browser.get('/');
+  }
+
+  getParagraphText() {
+    return element(by.css('app-root h1')).getText();
+  }
+}
+
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": {
+    "outDir": "../out-tsc/e2e",
+    "baseUrl": "./",
+    "module": "commonjs",
+    "target": "es5",
+    "types": [
+      "jasmine",
+      "jasminewd2",
+      "node"
+    ]
+  }
+}
+
+// Karma configuration file, see link for more information
+// https://karma-runner.github.io/1.0/config/configuration-file.html
+
+module.exports = function (config) {
+  config.set({
+    basePath: '',
+    frameworks: ['jasmine', '@angular/cli'],
+    plugins: [
+      require('karma-jasmine'),
+      require('karma-chrome-launcher'),
+      require('karma-jasmine-html-reporter'),
+      require('karma-coverage-istanbul-reporter'),
+      require('@angular/cli/plugins/karma')
+    ],
+    client:{
+      clearContext: false // leave Jasmine Spec Runner output visible in browser
+    },
+    coverageIstanbulReporter: {
+      reports: [ 'html', 'lcovonly' ],
+      fixWebpackSourcePaths: true
+    },
+    angularCli: {
+      environment: 'dev'
+    },
+    reporters: ['progress', 'kjhtml'],
+    port: 9876,
+    colors: true,
+    logLevel: config.LOG_INFO,
+    autoWatch: true,
+    browsers: ['Chrome'],
+    singleRun: false
+  });
+};
+
+{
+  "name": "angular-amazono",
+  "version": "0.0.0",
+  "license": "MIT",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build --prod",
+    "test": "ng test",
+    "lint": "ng lint",
+    "e2e": "ng e2e"
+  },
+  "private": true,
+  "dependencies": {
+    "@angular/animations": "^5.2.0",
+    "@angular/common": "^5.2.0",
+    "@angular/compiler": "^5.2.0",
+    "@angular/core": "^5.2.0",
+    "@angular/forms": "^5.2.0",
+    "@angular/http": "^5.2.0",
+    "@angular/platform-browser": "^5.2.0",
+    "@angular/platform-browser-dynamic": "^5.2.0",
+    "@angular/router": "^5.2.0",
+    "@ng-bootstrap/ng-bootstrap": "^1.0.0-beta.9",
+    "core-js": "^2.4.1",
+    "rxjs": "^5.5.6",
+    "zone.js": "^0.8.19"
+  },
+  "devDependencies": {
+    "@angular/cli": "1.6.5",
+    "@angular/compiler-cli": "^5.2.0",
+    "@angular/language-service": "^5.2.0",
+    "@types/jasmine": "~2.8.3",
+    "@types/jasminewd2": "~2.0.2",
+    "@types/node": "~6.0.60",
+    "codelyzer": "^4.0.1",
+    "jasmine-core": "~2.8.0",
+    "jasmine-spec-reporter": "~4.2.1",
+    "karma": "~2.0.0",
+    "karma-chrome-launcher": "~2.2.0",
+    "karma-cli": "~1.0.1",
+    "karma-coverage-istanbul-reporter": "^1.2.1",
+    "karma-jasmine": "~1.1.0",
+    "karma-jasmine-html-reporter": "^0.2.2",
+    "protractor": "~5.1.2",
+    "ts-node": "~4.1.0",
+    "tslint": "~5.9.1",
+    "typescript": "~2.5.3"
+  }
+}
+
+// Protractor configuration file, see link for more information
+// https://github.com/angular/protractor/blob/master/lib/config.ts
+
+const { SpecReporter } = require('jasmine-spec-reporter');
+
+exports.config = {
+  allScriptsTimeout: 11000,
+  specs: [
+    './e2e/**/*.e2e-spec.ts'
+  ],
+  capabilities: {
+    'browserName': 'chrome'
+  },
+  directConnect: true,
+  baseUrl: 'http://localhost:4200/',
+  framework: 'jasmine',
+  jasmineNodeOpts: {
+    showColors: true,
+    defaultTimeoutInterval: 30000,
+    print: function() {}
+  },
+  onPrepare() {
+    require('ts-node').register({
+      project: 'e2e/tsconfig.e2e.json'
+    });
+    jasmine.getEnv().addReporter(new SpecReporter({ spec: { displayStacktrace: true } }));
+  }
+};
+
+<section id="address">
+  <div class="container p-5">
+    <h4 class="display-4">My Shipping Address</h4>
+    <hr>
+    <app-message></app-message>
+    <div *ngIf="!currentAddress" class="m-auto">
+      <h1 class="text-center display-3 mt-5">
+        <i class="fa fa-spinner fa-spin"></i>
+      </h1>
+    </div>
+    <div *ngIf="currentAddress" class="card bg-light">
+      <div class="card-body">
+        <form>
+          <div class="form-group">
+            <label>Address 1</label>
+            <input type="text" name="address1" class="form-control" [(ngModel)]="currentAddress.addr1">
+          </div>
+          <div class="form-group">
+            <label>Address 2</label>
+            <input type="text" name="address2" class="form-control" [(ngModel)]="currentAddress.addr2">
+          </div>
+          <div class="row">
+            <div class="col-md-4">
+              <div class="form-group">
+                <label>City</label>
+                <input type="text" name="city" class="form-control" [(ngModel)]="currentAddress.city">
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="form-group">
+                <label>State</label>
+                <input type="text" name="state" class="form-control" [(ngModel)]="currentAddress.state">
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="form-group">
+                <label>Postal Code</label>
+                <input type="text" name="city" class="form-control" [(ngModel)]="currentAddress.postalCode">
+              </div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Country</label>
+            <input type="text" name="country" class="form-control" [(ngModel)]="currentAddress.country">
+          </div>
+          <button type="button" class="btn btn-danger" (click)="updateAddress()" [disabled]="btnDisabled">Change Address</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+
+import { AddressComponent } from './address.component';
+
+describe('AddressComponent', () => {
+  let component: AddressComponent;
+  let fixture: ComponentFixture<AddressComponent>;
+
+  beforeEach(async(() => {
+    TestBed.configureTestingModule({
+      declarations: [ AddressComponent ]
+    })
+    .compileComponents();
+  }));
+
+  beforeEach(() => {
+    fixture = TestBed.createComponent(AddressComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+
+//Address component.ts - Type Script file that contains code to render adddress feature to elearning application 
+
+
+//including the required files and services 
+import { Component, OnInit } from '@angular/core';
+import { DataService } from '../data.service';
+import { RestApiService } from '../rest-api.service';
+
+
+//componnet files specifications 
+@Component({
+  selector: 'app-address',
+  templateUrl: './address.component.html',
+  styleUrls: ['./address.component.scss']
+})
+
+
+//exporting the addtess component 
+export class AddressComponent implements OnInit {
+  btnDisabled = false;
+
+  currentAddress: any;
+
+  constructor(private data: DataService, private rest: RestApiService) { }
+
+  async ngOnInit() {
+    try {
+      const data = await this.rest.get(
+        'http://localhost:3030/api/accounts/address'
+      );
+
+      if (
+        JSON.stringify(data['address']) === '{}' &&
+        this.data.message === ''
+      ) {
+        this.data.warning(
+          'You have not entered your shipping address. Please enter your shipping address.'
+        );
+      }
+      this.currentAddress = data['address'];
+    } catch (error) {
+      this.data.error(error['message']);
+    }
+  }
+
+  async updateAddress() {
+    this.btnDisabled = true;
+    try {
+      const res = await this.rest.post(
+        'http://localhost:3030/api/accounts/address',
+        this.currentAddress
+      );
+
+      res['success']
+        ? (this.data.success(res['message']), await this.data.getProfile())
+        : this.data.error(res['message']);
+    } catch (error) {
+      this.data.error(error['message']);
+    }
+    this.btnDisabled = false;
+  }
+
+}
+
+//app-routing.module.ts- Module which handles various routes in  learning client application ///
+
+//including required services and modules 
+import { NgModule } from '@angular/core';
+import { Routes, RouterModule } from '@angular/router';
+
+import { HomeComponent } from './home/home.component';
+import { RegistrationComponent } from './registration/registration.component';
+import { LoginComponent } from './login/login.component';
+import { ProfileComponent } from './profile/profile.component';
+import { SettingsComponent } from './settings/settings.component';
+import { AddressComponent } from './address/address.component';
+import { CategoriesComponent } from './categories/categories.component';
+import { PostProductComponent } from './post-product/post-product.component';
+import { MyProductsComponent } from './my-products/my-products.component';
+import { CategoryComponent } from './category/category.component';
+import { ProductComponent } from './product/product.component';
+import { SearchComponent } from './search/search.component';
+import { CartComponent } from './cart/cart.component';
+import { MyordersComponent} from './myorders/myorders.component';
+import { OrderdetailsComponent} from './orderdetails/orderdetails.component';
+
+import { AuthGuardService } from './auth-guard.service';
+
+
+//assigning all possible routes to variable 
+const routes: Routes = [
+  {
+    path: '',
+    component: HomeComponent,
+  },
+  {
+    path: 'search',
+    component: SearchComponent,
+  },
+  {
+    path: 'cart',
+    component: CartComponent,
+  },
+  {
+    path: 'categories',
+    component: CategoriesComponent,
+  },
+  {
+    path: 'categories/:id',
+    component: CategoryComponent,
+  },
+  {
+    path: 'product/:id',
+    component: ProductComponent,
+  },
+  {
+    path: 'orders/:id',
+    component: OrderdetailsComponent,
+  },
+  {
+    path: 'register',
+    component: RegistrationComponent,
+    canActivate: [AuthGuardService],
+  },
+  {
+    path: 'login',
+    component: LoginComponent,
+    canActivate: [AuthGuardService],
+  },
+  {
+    path: 'profile',
+    component: ProfileComponent,
+    canActivate: [AuthGuardService],
+  },
+  {
+    path: 'profile/settings',
+    component: SettingsComponent,
+    canActivate: [AuthGuardService],
+  },
+  {
+    path: 'profile/address',
+    component: AddressComponent,
+    canActivate: [AuthGuardService],
+  },
+  {
+    path: 'profile/postproduct',
+    component: PostProductComponent,
+    canActivate: [AuthGuardService],
+  },
+  {
+    path: 'profile/myproducts',
+    component: MyProductsComponent,
+    canActivate: [AuthGuardService],
+  },
+  {
+    path: 'profile/orders',
+    component: MyordersComponent,
+    canActivate: [AuthGuardService],
+  },
+  {
+    path: '**',
+    redirectTo: '',
+  },
+];
+
+//decorator to import and export routing Module in the application 
+@NgModule({
+  imports: [RouterModule.forRoot(routes)],
+  exports: [RouterModule],
+})
+export class AppRoutingModule {}
+
+<nav class="navbar navbar-expand-md navbar-dark bg-main">
+  <div class="container-fluid">
+    <a routerLink="/" class="navbar-brand">
+      <img src="./assets/img/logo.png" alt="logo" id="logo"> ECommerce
+    </a>
+    <button class="navbar-toggler" (click)="isCollapsed = !isCollapsed">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div [ngbCollapse]="isCollapsed" style="align-items: left; margin-left: 50px;" class="collapse navbar-collapse flex-column"
+      id="navbarNav">
+      <div class="input-group w-75">
+        <input type="text" name="search" class="form-control" [(ngModel)]="searchTerm" (keyup.enter)="search()">
+        <span id="searchBtn" class="bg-warning" (click)="search()">
+          <i class="fa fa-search"></i>
+        </span>
+      </div>
+      <div class="w-100">
+        <ul class="navbar-nav">
+          <li class="nav-item ml-0 ml-md-auto">
+            <a (click)="collapse()" routerLink="/categories" routerLinkActive="active" class="nav-link">Categories</a>
+          </li>
+          <li class="nav-item ml-0 ml-md-auto" ngbDropdown #dropdown="ngbDropdown">
+            <a class="nav-link dropdown-toggle" ngbDropdownToggle>
+              <i class="fa fa-user mr-1"></i>
+              <span *ngIf="!token">Accounts</span>
+              <span *ngIf="data.user">{{ data.user.name }}</span>
+            </a>
+            <div ngbDropdownMenu class="dropdown-menu">
+              <a *ngIf="token" (click)="closeDropdown(dropdown);collapse();" routerLink="/profile" class="dropdown-item">
+                <i class="fa fa-user-circle" aria-hidden="true"></i> Profile
+              </a>
+              <a *ngIf="!token" (click)="closeDropdown(dropdown);collapse();" routerLink="/login" class="dropdown-item">
+                <i class="fa fa-key" aria-hidden="true"></i> Login
+              </a>
+              <a *ngIf="token" (click)="closeDropdown(dropdown);collapse();logout();" class="dropdown-item">
+                <i class="fa fa-key" aria-hidden="true"></i> Logout
+              </a>
+              <a *ngIf="!token" (click)="closeDropdown(dropdown);collapse();" routerLink="/register" class="dropdown-item">
+                <i class="fa fa-group" aria-hidden="true"></i> Register
+              </a>
+            </div>
+          </li>
+          <li class="nav-item ml-0 ml-md-2">
+            <a (click)="collapse()" routerLink="/cart" routerLinkActive="active" class="nav-link">
+              <i class="fa fa-shopping-cart mr-1"></i>
+              Cart
+              <span *ngIf="data.cartItems" class="badge badge-warning ml-1">{{ data.cartItems }}</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<router-outlet></router-outlet>
+
+<footer id="main-footer" class="bg-main text-white mt-5 p-5">
+  <div class="container">
+    <p class="lead text-center">Copyright &copy; 2018 ECommerce</p>
+  </div>
+</footer>
+
+#searchBtn {
+  cursor: pointer;
+  border: none;
+  padding: 0.375rem 0.75rem;
+  margin-bottom: 0;
+  font-size: 1rem;
+  font-weight: 400;
+  line-height: 1.5;
+  border-top-right-radius: 0.25rem;
+  border-bottom-right-radius: 0.25rem;
+}
+
+#logo {
+  width: 50px;
+}
+
+import { TestBed, async } from '@angular/core/testing';
+import { RouterTestingModule } from '@angular/router/testing';
+import { AppComponent } from './app.component';
+describe('AppComponent', () => {
+  beforeEach(async(() => {
+    TestBed.configureTestingModule({
+      imports: [
+        RouterTestingModule
+      ],
+      declarations: [
+        AppComponent
+      ],
+    }).compileComponents();
+  }));
+  it('should create the app', async(() => {
+    const fixture = TestBed.createComponent(AppComponent);
+    const app = fixture.debugElement.componentInstance;
+    expect(app).toBeTruthy();
+  }));
+  it(`should have as title 'app'`, async(() => {
+    const fixture = TestBed.createComponent(AppComponent);
+    const app = fixture.debugElement.componentInstance;
+    expect(app.title).toEqual('app');
+  }));
+  it('should render title in a h1 tag', async(() => {
+    const fixture = TestBed.createComponent(AppComponent);
+    fixture.detectChanges();
+    const compiled = fixture.debugElement.nativeElement;
+    expect(compiled.querySelector('h1').textContent).toContain('Welcome to app!');
+  }));
+});
+
+//app.component.ts- TypeScript file which facilitates authorization and provides logout and search functionality to e learning client application ///
+
+
+//including required services and modules 
+import { Component } from '@angular/core';
+import { Router } from '@angular/router';
+import { DataService } from './data.service';
+
+//Component specific details 
+@Component({
+  selector: 'app-root',
+  templateUrl: './app.component.html',
+  styleUrls: ['./app.component.scss'],
+})
+
+//exporting the AppComponnet for reuse 
+export class AppComponent {
+  searchTerm = '';
+  isCollapsed = true;
+
+  constructor(private router: Router, private data: DataService) {
+    this.data.cartItems = this.data.getCart().length;
+    this.data.getProfile();
+  }
+
+  get token() {
+    return localStorage.getItem('token');
+  }
+
+  collapse() {
+    this.isCollapsed = true;
+  }
+
+  closeDropdown(dropdown) {
+    dropdown.close();
+  }
+
+  logout() {
+    this.data.user = {};
+    this.data.cartItems = 0;
+    localStorage.clear();
+    this.router.navigate(['']);
+  }
+
+  search() {
+    if (this.searchTerm) {
+      this.collapse();
+      this.router.navigate(['search', { query: this.searchTerm }]);
+    }
+  }
+}
+
+//app.module.ts- TypeScript file which acts as a entry point to e learning client application ///
+//               It contains app-routing module and several components                         //
+/////////////////////////////////////////////////////////////////////////////////////////////////
+
+//Including required modules and Services 
+import { BrowserModule } from '@angular/platform-browser';
+import { NgModule } from '@angular/core';
+
+import { AppRoutingModule } from './app-routing.module';
+
+import { AppComponent } from './app.component';
+
+import { FormsModule } from '@angular/forms';
+import { HttpClientModule } from '@angular/common/http';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+
+import { RestApiService } from './rest-api.service';
+import { DataService } from './data.service';
+import { AuthGuardService } from './auth-guard.service';
+
+import { HomeComponent } from './home/home.component';
+import { MessageComponent } from './message/message.component';
+import { RegistrationComponent } from './registration/registration.component';
+import { LoginComponent } from './login/login.component';
+import { ProfileComponent } from './profile/profile.component';
+import { SettingsComponent } from './settings/settings.component';
+import { AddressComponent } from './address/address.component';
+import { CategoriesComponent } from './categories/categories.component';
+import { PostProductComponent } from './post-product/post-product.component';
+import { MyProductsComponent } from './my-products/my-products.component';
+import { CategoryComponent } from './category/category.component';
+import { ProductComponent } from './product/product.component';
+import { SearchComponent } from './search/search.component';
+import { CartComponent } from './cart/cart.component';
+import { MyordersComponent } from './myorders/myorders.component';
+import { OrderdetailsComponent } from './orderdetails/orderdetails.component';
+
+
+//Module decorator specifying all the components used in the application 
+@NgModule({
+  declarations: [
+    AppComponent,
+    HomeComponent,
+    MessageComponent,
+    RegistrationComponent,
+    LoginComponent,
+    ProfileComponent,
+    SettingsComponent,
+    AddressComponent,
+    CategoriesComponent,
+    PostProductComponent,
+    MyProductsComponent,
+    CategoryComponent,
+    ProductComponent,
+    SearchComponent,
+    CartComponent,
+    MyordersComponent,
+    OrderdetailsComponent,
+  ],
+  imports: [
+    BrowserModule,
+    AppRoutingModule,
+    NgbModule.forRoot(),
+    FormsModule,
+    HttpClientModule,
+  ],
+  providers: [RestApiService, DataService, AuthGuardService],
+  bootstrap: [AppComponent],
+})
+//Exporting the AppModule
+export class AppModule {}
+
+import { TestBed, inject } from '@angular/core/testing';
+
+import { AuthGuardService } from './auth-guard.service';
+
+describe('AuthGuardService', () => {
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      providers: [AuthGuardService]
+    });
+  });
+
+  it('should be created', inject([AuthGuardService], (service: AuthGuardService) => {
+    expect(service).toBeTruthy();
+  }));
+});
+
+//auth-guard.service.ts- TypeScript file which facilitates authentication using route guards in client application             ///
+//Angular route guards are interfaces which can tell the router whether or not it should allow navigation to a requested route  //
+//Used to protect access to client side routes                                                                                  //
+//////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
+
+//importing required modules and services 
+import { Injectable } from '@angular/core';
+import {
+  CanActivate,
+  ActivatedRouteSnapshot,
+  RouterStateSnapshot,
+  Router,
+} from '@angular/router';
+
+
+
+//exporting the auth-guard Service 
+@Injectable()
+export class AuthGuardService implements CanActivate {
+  constructor(private router: Router) {}
+
+  canActivate(route: ActivatedRouteSnapshot, state: RouterStateSnapshot) {
+    if (localStorage.getItem('token')) {
+      return state.url.startsWith('/profile')
+        ? true
+        : (this.router.navigate(['/']), false);
+    } else {
+      return state.url.startsWith('/profile')
+        ? (this.router.navigate(['/']), false)
+        : true;
+    }
+  }
+}
+
+<section id="cart">
+  <div class="container-fluid p-5">
+    <app-message></app-message>
+    <h3 *ngIf="!cartItems.length" class="display-2 text-center mt-5">Cart is Empty</h3>
+    <div *ngIf="cartItems.length" class="row">
+      <div class="col-md-9">
+        <p class="lead font-weight-bold">Shopping Cart</p>
+        <div class="row">
+          <div class="offset-8 col-2 d-none d-md-block">
+            <p>
+              <small class="text-muted">Price</small>
+            </p>
+          </div>
+          <div class="col-2 d-none d-md-block">
+            <p>
+              <small class="text-muted">Quantity</small>
+            </p>
+          </div>
+        </div>
+        <hr class="mt-0">
+        <div *ngFor="let item of cartItems; let i=index; trackBy: trackByCartItems;" class="cartItem">
+          <div class="row">
+            <div class="col-4 col-md-2">
+              <a routerLink="/product/{{ item._id }}">
+                <img src="{{ item.image }}" alt="productImage" class="img-fluid img-thumbnail">
+              </a>
+            </div>
+            <div class="col-5 col-md-6">
+              <h5>
+                <a routerLink="/product/{{ item._id }}">{{ item.title }}</a>
+              </h5>
+              <p class="m-0">
+                <small class="text-muted">{{ item.owner.name }}</small>
+              </p>
+              <p class="m-0">
+                <small class="text-muted">{{ item.category.name }}</small>
+              </p>
+              <a class="text-danger" (click)="removeProduct(i, item)">Delete</a>
+            </div>
+            <div class="col-1 col-md-2">
+              <h6 class="font-weight-bold text-danger">{{ item.price | currency }}</h6>
+            </div>
+            <div class="col-1 mt-5 mt-md-0 p-0">
+              <input type="number" class="form-control" min="1" max="99" [(ngModel)]="quantities[i]">
+            </div>
+          </div>
+          <hr>
+        </div>
+        <h5 class="text-right">Total:
+          <span class="ml-1 font-weight-bold text-danger">{{ cartTotal | currency }}</span>
+        </h5>
+      </div>
+      <div class="col-md-3">
+        <div class="card bg-light">
+          <div class="card-body">
+            <h5>Total:
+              <span class="ml-1 font-weight-bold text-danger">{{ cartTotal | currency }}</span>
+            </h5>
+            <br>
+            <button class="btn btn-warning btn-block" (click)="checkout()" [disabled]="btnDisabled">Checkout</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+
+import { CartComponent } from './cart.component';
+
+describe('CartComponent', () => {
+  let component: CartComponent;
+  let fixture: ComponentFixture<CartComponent>;
+
+  beforeEach(async(() => {
+    TestBed.configureTestingModule({
+      declarations: [ CartComponent ]
+    })
+    .compileComponents();
+  }));
+
+  beforeEach(() => {
+    fixture = TestBed.createComponent(CartComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+
+//Cart component.ts - Type Script file that contains code to render cart feature to elearning application
+
+//including the required files and services 
+import { Component, OnInit } from '@angular/core';
+
+import { environment } from '../../environments/environment';
+import { DataService } from '../data.service';
+import { RestApiService } from '../rest-api.service';
+import { Router } from '@angular/router';
+
+//componnet files specifications 
+@Component({
+  selector: 'app-cart',
+  templateUrl: './cart.component.html',
+  styleUrls: ['./cart.component.scss'],
+})
+
+//exporting the cart component 
+export class CartComponent implements OnInit {
+  btnDisabled = false;
+  handler: any;
+
+  quantities = [];
+
+  constructor(
+    private data: DataService,
+    private rest: RestApiService,
+    private router: Router,
+  ) {}
+
+  trackByCartItems(index: number, item: any) {
+    return item._id;
+  }
+
+  get cartItems() {
+    return this.data.getCart();
+  }
+
+  get cartTotal() {
+    let total = 0;
+    this.cartItems.forEach((data, index) => {
+      total += data['price'] * this.quantities[index];
+    });
+    return total;
+  }
+
+  removeProduct(index, product) {
+    this.quantities.splice(index, 1);
+    this.data.removeFromCart(product);
+  }
+
+  ngOnInit() {
+    this.cartItems.forEach(data => {
+      this.quantities.push(1);
+    });
+    this.handler = StripeCheckout.configure({
+      key: environment.stripeKey,
+      image: 'assets/img/logo.png',
+      locale: 'auto',
+      token: async stripeToken => {
+        let products;
+        products = [];
+        this.cartItems.forEach((d, index) => {
+          products.push({
+            product: d['_id'],
+            quantity: this.quantities[index],
+          });
+        });
+
+        try {
+          const data = await this.rest.post(
+            'http://localhost:3030/api/payment',
+            {
+              totalPrice: this.cartTotal,
+              products,
+              stripeToken,
+            },
+          );
+          data['success']
+            ? (this.data.clearCart(), this.data.success('Purchase Successful.'))
+            : this.data.error(data['message']);
+        } catch (error) {
+          this.data.error(error['message']);
+        }
+      },
+    });
+  }
+
+  validate() {
+    if (!this.quantities.every(data => data > 0)) {
+      this.data.warning('Quantity cannot be less than one.');
+    } else if (!localStorage.getItem('token')) {
+      this.router.navigate(['/login']).then(() => {
+        this.data.warning('You need to login before making a purchase.');
+      });
+    } else if (!this.data.user['address']) {
+      this.router.navigate(['/profile/address']).then(() => {
+        this.data.warning('You need to login before making a purchase.');
+      });
+    } else {
+      this.data.message = '';
+      return true;
+    }
+  }
+
+  checkout() {
+    this.btnDisabled = true;
+    try {
+      if (this.validate()) {
+        this.handler.open({
+          name: 'Amazono',
+          description: 'Checkout Payment',
+          amount: this.cartTotal * 100,
+          closed: () => {
+            this.btnDisabled = false;
+          },
+        });
+      } else {
+        this.btnDisabled = false;
+      }
+    } catch (error) {
+      this.data.error(error);
+    }
+  }
+}
+
+<section id="categories">
+  <div class="container p-5">
+    <app-message></app-message>
+    <h4 class="display-4">Categories</h4>
+    <hr>
+    <div *ngIf="!categories" class="m-auto">
+      <h1 class="text-center display-3 mt-5">
+        <i class="fa fa-spinner fa-spin"></i>
+      </h1>
+    </div>
+    <div *ngIf="categories" class="list-group">
+      <a *ngFor="let category of categories" routerLink="/categories/{{ category._id }}" class="list-group-item list-group-item-action">
+      {{ category.name }}
+      </a>
+    </div>
+    <hr style="margin-top: 15rem;">
+    <div *ngIf="data.user" class="card bg-light mt-5">
+      <div class="card-body">
+        <h4 class="card-title">Add New Category</h4>
+        <hr>
+        <div class="form">
+          <div class="form-group">
+            <label>Category</label>
+            <input type="text" name="newCategory" class="form-control" [(ngModel)]="newCategory">
+          </div>
+          <button type="button" class="btn btn-info" (click)="addCategory()" [disabled]="btnDisabled">Add Category</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+
+import { CategoriesComponent } from './categories.component';
+
+describe('CategoriesComponent', () => {
+  let component: CategoriesComponent;
+  let fixture: ComponentFixture<CategoriesComponent>;
+
+  beforeEach(async(() => {
+    TestBed.configureTestingModule({
+      declarations: [ CategoriesComponent ]
+    })
+    .compileComponents();
+  }));
+
+  beforeEach(() => {
+    fixture = TestBed.createComponent(CategoriesComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+
+//Categories component.ts - Type Script file that contains code to render Categories feature to elearning application
+
+//including the required files and services 
+import { Component, OnInit } from '@angular/core';
+import { RestApiService } from '../rest-api.service';
+import { DataService } from '../data.service';
+
+//Component specifications 
+@Component({
+  selector: 'app-categories',
+  templateUrl: './categories.component.html',
+  styleUrls: ['./categories.component.scss']
+})
+
+//exporting the categories component 
+export class CategoriesComponent implements OnInit {
+  categories: any;
+
+  newCategory = '';
+  btnDisabled = false;
+
+  constructor(
+    private data: DataService,
+    private rest: RestApiService
+  ) { }
+
+  async ngOnInit() {
+    try {
+      const data = await this.rest.get(
+        'http://localhost:3030/api/categories'
+      );
+      data['success']
+        ? (this.categories = data['categories'])
+        : this.data.error(data['message']);
+    } catch (error) {
+      this.data.error(error['message']);
+    }
+  }
+
+  async addCategory() {
+    this.btnDisabled = true;
+    try {
+      const data = await this.rest.post(
+        'http://localhost:3030/api/categories',
+        { category: this.newCategory }
+      );
+      data['success']
+        ? this.data.success(data['message'])
+        : this.data.error(data['message']);
+    } catch (error) {
+      this.data.error(error['message']);
+    }
+    this.btnDisabled = false;
+  }
+
+}
+
+<section id="category">
+  <div class="container p-3 p-md-5">
+    <app-message></app-message>
+    <div *ngIf="!category" class="m-auto">
+      <h1 class="text-center display-3 mt-5">
+        <i class="fa fa-spinner fa-spin"></i>
+      </h1>
+    </div>
+    <h3 *ngIf="category && !category.products.length" class="display-2 text-center mt-5">No Products inside Category</h3>
+    <div *ngIf="category && category.products.length">
+      <p>{{ lower }}-{{ upper }} of {{ category.totalProducts }} products in {{ category.categoryName }}</p>
+      <hr>
+      <div class="product" *ngFor="let product of category.products">
+        <div class="row">
+          <div class="col-5 col-md-2">
+            <a routerLink="/product/{{ product._id }}">
+              <img [src]="product.image" alt="productImage" class="img-fluid img-thumbnail">
+            </a>
+          </div>
+          <div class="col-5 col-md-8">
+            <div class="row">
+              <div class="col-12 col-md-6">
+                <h5>
+                  <a routerLink="/product/{{ product._id }}">{{ product.title }}</a>
+                </h5>
+                <p>
+                  <small class="text-muted">{{ product.category.id }}</small>
+                </p>
+                <p>{{ product.price | currency }}</p>
+              </div>
+              <div class="col-md-6">
+                <ngb-rating [(rate)]="product.averageRating" [starTemplate]="t" [readonly]="true" max="5"></ngb-rating>
+              </div>
+            </div>
+          </div>
+        </div>
+        <hr>
+      </div>
+      <ngb-pagination [collectionSize]="category.totalProducts" [pageSize]="10" [(page)]="page" (pageChange)="getProducts($event)"></ngb-pagination>
+    </div>
+  </div>
+</section>
+
+<ng-template #t let-fill="fill">
+  <span *ngIf="fill === 100" class="star full">&#9733;</span>
+  <span *ngIf="fill === 0" class="star">&#9733;</span>
+  <span *ngIf="fill < 100 && fill > 0" class="star">
+    <span class="half" [style.width.%]="fill">&#9733;</span>&#9733;
+  </span>
+</ng-template>
+
+
+import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+
+import { CategoryComponent } from './category.component';
+
+describe('CategoryComponent', () => {
+  let component: CategoryComponent;
+  let fixture: ComponentFixture<CategoryComponent>;
+
+  beforeEach(async(() => {
+    TestBed.configureTestingModule({
+      declarations: [ CategoryComponent ]
+    })
+    .compileComponents();
+  }));
+
+  beforeEach(() => {
+    fixture = TestBed.createComponent(CategoryComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+
+//Category component.ts - Type Script file that contains code to render Category  to elearning application
+
+
+//including the required files and services
+import { Component, OnInit } from '@angular/core';
+
+import { ActivatedRoute } from '@angular/router';
+import { RestApiService } from '../rest-api.service';
+import { DataService } from '../data.service';
+
+
+//component specifc details 
+@Component({
+  selector: 'app-category',
+  templateUrl: './category.component.html',
+  styleUrls: ['./category.component.scss'],
+})
+
+//exporting the category component 
+export class CategoryComponent implements OnInit {
+  categoryId: any;
+  category: any;
+  page = 1;
+
+  constructor(
+    private data: DataService,
+    private activatedRoute: ActivatedRoute,
+    private rest: RestApiService,
+  ) {}
+
+  ngOnInit() {
+    this.activatedRoute.params.subscribe(res => {
+      this.categoryId = res['id'];
+      this.getProducts();
+    });
+  }
+
+  get lower() {
+    return 10 * (this.page - 1) + 1;
+  }
+
+  get upper() {
+    return Math.min(10 * this.page, this.category.totalProducts);
+  }
+
+  async getProducts(event?: any) {
+    if (event) {
+      this.category = null;
+    }
+    try {
+      const data = await this.rest.get(
+        `http://localhost:3030/api/categories/${this.categoryId}?page=${this
+          .page - 1}`,
+      );
+      data['success']
+        ? (this.category = data)
+        : this.data.error(data['message']);
+    } catch (error) {
+      this.data.error(error['message']);
+    }
+  }
+}
+
+import { TestBed, inject } from '@angular/core/testing';
+
+import { DataService } from './data.service';
+
+describe('DataService', () => {
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      providers: [DataService]
+    });
+  });
+
+  it('should be created', inject([DataService], (service: DataService) => {
+    expect(service).toBeTruthy();
+  }));
+});
+
+//DataService.ts - Type Script file to facilitate DataService to know type of message,handle cart functionality 
+
+
+//including required modules and services 
+import { Injectable } from '@angular/core';
+import { NavigationStart, Router } from '@angular/router';
+import { RestApiService } from './rest-api.service';
+
+
+//Exporting the DataService
+@Injectable()
+export class DataService {
+  message = '';
+  messageType = 'danger';
+
+  user: any;
+  cartItems = 0;
+
+  constructor(private router: Router, private rest: RestApiService) {
+    this.router.events.subscribe(event => {
+      if (event instanceof NavigationStart) {
+        this.message = '';
+      }
+    });
+  }
+
+  error(message) {
+    this.messageType = 'danger';
+    this.message = message;
+  }
+
+  success(message) {
+    this.messageType = 'success';
+    this.message = message;
+  }
+
+  warning(message) {
+    this.messageType = 'warning';
+    this.message = message;
+  }
+
+  async getProfile() {
+    try {
+      if (localStorage.getItem('token')) {
+        const data = await this.rest.get(
+          'http://localhost:3030/api/accounts/profile',
+        );
+        this.user = data['user'];
+        console.log(this.user);
+      }
+    } catch (e) {
+      this.error(e);
+    }
+  }
+
+  getCart() {
+    const cart = localStorage.getItem('cart');
+    return cart ? JSON.parse(cart) : [];
+  }
+
+  addToCart(item: string) {
+    const cart: any = this.getCart();
+    if (cart.find(data => JSON.stringify(data) === JSON.stringify(item))) {
+      return false;
+    } else {
+      cart.push(item);
+      this.cartItems++;
+      localStorage.setItem('cart', JSON.stringify(cart));
+      return true;
+    }
+  }
+
+  removeFromCart(item: string) {
+    let cart: any = this.getCart();
+    if (cart.find(data => JSON.stringify(data) === JSON.stringify(item))) {
+      cart = cart.filter(data => JSON.stringify(data) !== JSON.stringify(item));
+      this.cartItems--;
+      localStorage.setItem('cart', JSON.stringify(cart));
+    }
+  }
+
+  clearCart() {
+    this.cartItems = 0;
+    localStorage.setItem('cart', '[]');
+  }
+}
+
+<section id="home">
+  <div id="myCarousel" class="carousel slide" data-ride="carousel" data-interval="1000" >
+    <ngb-carousel>
+      <ng-template ngbSlide>
+        <img src="assets/img/image1.jpg" alt="first" class="item">
+      </ng-template>
+      <ng-template ngbSlide>
+        <img src="assets/img/image2.jpg" alt="second" class="item">
+      </ng-template>
+      <ng-template ngbSlide>
+        <img src="assets/img/image3.jpg" alt="third" class="item">
+      </ng-template>
+      <ng-template ngbSlide>
+        <img src="assets/img/image4.jpg" alt="fourth" class="item">
+      </ng-template>
+      <ng-template ngbSlide>
+        <img src="assets/img/image5.jpg" alt="fifth" class="item">
+      </ng-template>
+    </ngb-carousel>
+  </div>
+  <div class="container p-5">
+    <app-message></app-message>
+    <p class="lead">
+      <b>Recommended Deals: Last-Minute Deals</b>
+    </p>
+    <div class="row">
+      <div *ngIf="!products" class="m-auto">
+        <h1 class="text-center display-3 mt-5">
+          <i class="fa fa-spinner fa-spin"></i>
+        </h1>
+      </div>
+      <div *ngFor="let product of products" class="col-md-3 mb-5">
+        <a routerLink="/product/{{ product._id }}">
+          <div class="card bg-light">
+            <img src="{{ product.image }}" alt="product" class="card-img-top">
+            <div class="card-body">
+              <h5 class="card-title">{{ product.title }}</h5>
+              <p class="card-text">{{ product.price | currency }}</p>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+ 
+
+
+.item {
+  position: relative;
+  left: 50%;
+  transform: translateX((-50%));
+}
+
+.card-img-top {
+  width: 100%;
+  height: 15vw;
+  object-fit: cover;
+}
+
+import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+
+import { HomeComponent } from './home.component';
+
+describe('HomeComponent', () => {
+  let component: HomeComponent;
+  let fixture: ComponentFixture<HomeComponent>;
+
+  beforeEach(async(() => {
+    TestBed.configureTestingModule({
+      declarations: [ HomeComponent ]
+    })
+    .compileComponents();
+  }));
+
+  beforeEach(() => {
+    fixture = TestBed.createComponent(HomeComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+
+//Homecomponent.ts - Type Script file that contains code to render home page  to elearning application
+
+//including the required files and services
+import { Component, OnInit } from '@angular/core';
+import { DataService } from '../data.service';
+import { RestApiService } from '../rest-api.service';
+
+//component specific details 
+@Component({
+  selector: 'app-home',
+  templateUrl: './home.component.html',
+  styleUrls: ['./home.component.scss'],
+})
+
+//Exporting the HomeComponent 
+export class HomeComponent implements OnInit {
+  products: any;
+
+  constructor(private data: DataService, private rest: RestApiService) {}
+
+  async ngOnInit() {
+    try {
+      const data = await this.rest.get('http://localhost:3030/api/products');
+      data['success']
+        ? (this.products = data['products'])
+        : this.data.error('Could not fetch products.');
+    } catch (error) {
+      this.data.error(error['message']);
+    }
+  }
+}
+
+<section id="loginPage">
+  <div class="container p-5">
+    <div class="row mt-5">
+      <div class="col-lg-4 offset-lg-4">
+        <app-message></app-message>
+        <div class="card bg-light">
+          <div class="card-body">
+            <h4 class="text-center">Login</h4>
+            <hr>
+            <form>
+              <div class="form-group">
+                <label>Email</label>
+                <input type="email" name="email" class="form-control" [(ngModel)]="email">
+              </div>
+              <div class="form-group">
+                <label>Password</label>
+                <input type="password" name="password" class="form-control" [(ngModel)]="password">
+              </div>
+              <hr>
+              <button type="button" class="btn btn-primary btn-block" (click)="login()" [disabled]="btnDisabled">Login</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+
+import { LoginComponent } from './login.component';
+
+describe('LoginComponent', () => {
+  let component: LoginComponent;
+  let fixture: ComponentFixture<LoginComponent>;
+
+  beforeEach(async(() => {
+    TestBed.configureTestingModule({
+      declarations: [ LoginComponent ]
+    })
+    .compileComponents();
+  }));
+
+  beforeEach(() => {
+    fixture = TestBed.createComponent(LoginComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+
+//Logincomponent.ts - Type Script file that contains code to render Login feature to elearning application
+
+//including the required files and services
+import { Component, OnInit } from '@angular/core';
+
+import { Router } from '@angular/router';
+import { DataService } from '../data.service';
+import { RestApiService } from '../rest-api.service';
+
+//component specifc details 
+@Component({
+  selector: 'app-login',
+  templateUrl: './login.component.html',
+  styleUrls: ['./login.component.scss'],
+})
+
+//exporting Login Component 
+export class LoginComponent implements OnInit {
+  email = '';
+  password = '';
+
+  btnDisabled = false;
+
+  constructor(
+    private router: Router,
+    private rest: RestApiService,
+    private data: DataService,
+  ) {}
+
+  ngOnInit() {}
+
+  validate() {
+    if (this.email) {
+      if (this.password) {
+        return true;
+      } else {
+        this.data.error('Password is not entered');
+      }
+    } else {
+      this.data.error('Email is not entered.');
+    }
+  }
+
+  async login() {
+    this.btnDisabled = true;
+    try {
+      if (this.validate()) {
+        const data = await this.rest.post(
+          'http://localhost:3030/api/accounts/login',
+          {
+            email: this.email,
+            password: this.password,
+          },
+        );
+        if (data['success']) {
+          localStorage.setItem('token', data['token']);
+          await this.data.getProfile();
+          this.router.navigate(['/']);
+        } else {
+          this.data.error(data['message']);
+        }
+      }
+    } catch (error) {
+      this.data.error(error['message']);
+    }
+    this.btnDisabled = false;
+  }
+}
+
+<p *ngIf="data.message">
+  <ngb-alert [type]="data.messageType" [dismissible]="false">
+    {{ data.message }}
+  </ngb-alert>
+</p>
+
+
+import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+
+import { MessageComponent } from './message.component';
+
+describe('MessageComponent', () => {
+  let component: MessageComponent;
+  let fixture: ComponentFixture<MessageComponent>;
+
+  beforeEach(async(() => {
+    TestBed.configureTestingModule({
+      declarations: [ MessageComponent ]
+    })
+    .compileComponents();
+  }));
+
+  beforeEach(() => {
+    fixture = TestBed.createComponent(MessageComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+
+import { Component, OnInit } from '@angular/core';
+
+import { DataService } from '../data.service';
+
+@Component({
+  selector: 'app-message',
+  templateUrl: './message.component.html',
+  styleUrls: ['./message.component.scss']
+})
+export class MessageComponent implements OnInit {
+
+  constructor(private data: DataService) { }
+
+  ngOnInit() {
+  }
+
+}
+
+<section id="myProducts">
+  <div class="container p-5">
+    <app-message></app-message>
+    <div *ngIf="!products" class="m-auto">
+      <h1 class="text-center display-3 mt-5">
+        <i class="fa fa-spinner fa-spin"></i>
+      </h1>
+    </div>
+    <h3 *ngIf="products && !products.length" class="display-2 text-center mt-5">My Products is Empty</h3>
+    <div *ngIf="products && products.length" class="row">
+      <div class="col">
+        <h4 class="display-4">My Products</h4>
+        <div class="row">
+          <div class="offset-10 col-2 d-none d-md-block">
+            <p>
+              <small class="text-muted">Price</small>
+            </p>
+          </div>
+        </div>
+        <hr class="mt-0">
+        <div *ngFor="let product of products" class="product">
+          <div class="row">
+            <div class="col-4 col-md-2">
+              <a routerLink="/product/{{ product.id }}">
+                <img src="{{ product.image }}" alt="image" class="img-fluid img-thumbnail">
+              </a>
+            </div>
+            <div class="col-5 col-md-8">
+              <h5>
+                <a routerLink="/product/{{ product.id }}">{{ product.title }}</a>
+                <p class="m-0">
+                  <small class="text-muted">{{ product.category.name }}</small>
+                </p>
+              </h5>
+            </div>
+            <div class="col-2">
+              <h6 class="font-weight-bold text-danger">{{ product.price | currency }}</h6>
+            </div>
+          </div>
+          <hr>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+
+import { MyProductsComponent } from './my-products.component';
+
+describe('MyProductsComponent', () => {
+  let component: MyProductsComponent;
+  let fixture: ComponentFixture<MyProductsComponent>;
+
+  beforeEach(async(() => {
+    TestBed.configureTestingModule({
+      declarations: [ MyProductsComponent ]
+    })
+    .compileComponents();
+  }));
+
+  beforeEach(() => {
+    fixture = TestBed.createComponent(MyProductsComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+
+//my-products component.ts - Type Script file that contains code to render products to elearning application
+
+//including the required files and services
+import { Component, OnInit } from '@angular/core';
+
+import { RestApiService } from '../rest-api.service';
+import { DataService } from '../data.service';
+
+//component specific details 
+@Component({
+  selector: 'app-my-products',
+  templateUrl: './my-products.component.html',
+  styleUrls: ['./my-products.component.scss']
+})
+
+//exporting MyProductsComponents 
+export class MyProductsComponent implements OnInit {
+
+  products: any;
+
+  constructor(private data: DataService, private rest: RestApiService) { }
+
+  async ngOnInit() {
+    try {
+      const data = await this.rest.get(
+        'http://localhost:3030/api/seller/products'
+      );
+      data['success']
+        ? (this.products = data['products'])
+        : this.data.error(data['message']);
+    } catch (error) {
+      this.data.error(error['message']);
+    }
+  }
+
+}
+
+<section id="myOrders">
+  <div class="container p-5">
+    <app-message></app-message>
+    <div *ngIf="!myorders" class="m-auto">
+      <h1 class="text-center display-3 mt-5">
+        <i class="fa fa-spinner fa-spin"></i>
+      </h1>
+    </div>
+    <h3 *ngIf="myorders && !myorders.length" class="display-2 text-center mt-5">My Orders is Empty</h3>
+    <div *ngIf="myorders && myorders.length" class="row">
+      <div class="col">
+        <h4 class="display-4">My Orders</h4>
+        <div class="row">
+          <div class="offset-10 col-2 d-none d-md-block">
+            <p>
+              <small class="text-muted">Status</small>
+            </p>
+          </div>
+        </div>
+        <hr class="mt-0">
+        <div *ngFor="let order of myorders" class="order">
+          <div class="row">
+            
+            <div class="col-5 col-md-8">
+              <h5>
+                <a routerLink="/orders/{{ order._id }}">Order #{{ order._id }}</a>
+                <p class="m-0">
+                  <small class="text-muted">Total: {{ order.totalPrice | currency }}</small>
+                </p>
+              </h5>
+            </div>
+            <div class="col-2">
+              <h6>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Processing  </h6>
+            </div>
+          </div>
+          <hr>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+
+import { MyordersComponent } from './myorders.component';
+
+describe('MyordersComponent', () => {
+  let component: MyordersComponent;
+  let fixture: ComponentFixture<MyordersComponent>;
+
+  beforeEach(async(() => {
+    TestBed.configureTestingModule({
+      declarations: [ MyordersComponent ]
+    })
+    .compileComponents();
+  }));
+
+  beforeEach(() => {
+    fixture = TestBed.createComponent(MyordersComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+
+//my-orders component.ts - Type Script file that contains code to render orders to elearning application
+
+//including the required files and services
+import { Component, OnInit } from '@angular/core';
+
+import { RestApiService } from '../rest-api.service';
+import { DataService } from '../data.service';
+
+//component specific details 
+@Component({
+  selector: 'app-myorders',
+  templateUrl: './myorders.component.html',
+  styleUrls: ['./myorders.component.scss']
+})
+
+//exporting orders component 
+export class MyordersComponent implements OnInit {
+
+ myorders: any;
+
+  constructor(private data: DataService, private rest: RestApiService) { }
+
+  async ngOnInit() {
+    try {
+      const data = await this.rest.get(
+        'http://localhost:3030/api/accounts/orders'
+      );
+      data['success']
+        ? (this.myorders = data['orders'])
+        : this.data.error(data['message']);
+    } catch (error) {
+      this.data.error(error['message']);
+    }
+  }
+
+}
+
+<section id="myOrderdetails">
+  <div class="container p-5">
+    <app-message></app-message>
+    <div *ngIf="!products" class="m-auto">
+      <h1 class="text-center display-3 mt-5">
+        <i class="fa fa-spinner fa-spin"></i>
+      </h1>
+    </div>
+    <h3 *ngIf="products && !products.length" class="display-2 text-center mt-5"> My Orderdetails is Empty </h3>
+    <div *ngIf="products && products.length" class="row">
+      <div class="col">
+        <h4 class="display-4">My Order details </h4>
+        <div class="row">
+          <div class="offset-10 col-2 d-none d-md-block">
+            <p>
+              <small class="text-muted">Quantity</small>
+            </p>
+          </div>
+        </div>
+        <hr class="mt-0">
+        <div *ngFor="let product of products" class="product">
+          <div class="row">
+            <div class="col-4 col-md-2">
+                <img src="{{ product['product'].image }}" alt="image" class="img-fluid img-thumbnail">
+            </div>
+            <div class="col-5 col-md-8">
+              <h5>
+                   Title: {{ product['product'].title }}
+                <p class="m-0">
+                  <small class="text-muted"> price : {{ product['product'].price | currency }}</small>
+                </p>
+              </h5>
+            </div>
+            <div class="col-2">
+              <h6 class="font-weight-bold text-danger">{{  product.quantity }}</h6>
+            </div>
+          </div>
+          <hr>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+
+import { OrderdetailsComponent } from './orderdetails.component';
+
+describe('OrderdetailsComponent', () => {
+  let component: OrderdetailsComponent;
+  let fixture: ComponentFixture<OrderdetailsComponent>;
+
+  beforeEach(async(() => {
+    TestBed.configureTestingModule({
+      declarations: [ OrderdetailsComponent ]
+    })
+    .compileComponents();
+  }));
+
+  beforeEach(() => {
+    fixture = TestBed.createComponent(OrderdetailsComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+
+//Order Details component.ts - Type Script file that contains code to render details of the order to elearning application
+
+
+//including the required files and services
+import { Component, OnInit } from '@angular/core';
+
+import { ActivatedRoute, Router } from '@angular/router';
+import { RestApiService } from '../rest-api.service';
+import { DataService } from '../data.service';
+
+//component specific details
+@Component({
+  selector: 'app-orderdetails',
+  templateUrl: './orderdetails.component.html',
+  styleUrls: ['./orderdetails.component.scss']
+})
+
+//exporting OrderDetails component for reuse 
+export class OrderdetailsComponent implements OnInit {
+
+orderId: any;
+products: any;
+
+  constructor(
+    private activatedRoute: ActivatedRoute,
+    private data: DataService,
+    private rest: RestApiService,
+    private router: Router,
+  ) {}
+
+
+  ngOnInit() {
+    this.activatedRoute.params.subscribe(res => {
+      this.orderId = res['id'];
+      this.getProducts();
+    });
+  }
+
+
+async getProducts(event?: any) {
+    if (event) {
+      this.products = null;
+    }
+    try {
+      const data = await this.rest.get(
+        `http://localhost:3030/api/accounts/orders/${this.orderId}`);
+      data['success']
+            ? (this.products = data['order'])
+            : this.data.error(data['message']);
+     this.products=this.products.products;       
+    } catch (error) {
+      this.data.error(error['message']);
+    }
+  }
+
+}
+
+<section id="postProduct">
+  <div class="container p-5">
+    <h4 class="display-4">Post a Product for Sale</h4>
+    <hr>
+    <app-message></app-message>
+    <div *ngIf="!categories" class="m-auto">
+      <h1 class="text-center display-3 mt-5">
+        <i class="fa fa-spinner fa-spin"></i>
+      </h1>
+    </div>
+    <div *ngIf="categories" class="card bg-light">
+      <div class="card-body">
+        <form>
+          <div class="form-group">
+            <label class="form-control-label">Title</label>
+            <input type="text" name="title" class="form-control" [(ngModel)]="product.title">
+          </div>
+          <div class="form-group">
+            <label class="form-control-label">Price</label>
+            <input type="number" name="price" class="form-control" [(ngModel)]="product.price">
+          </div>
+          <div class="form-group">
+            <label>Category</label>
+            <select name="categoryId" [(ngModel)]="product.categoryId" class="custom-select">
+              <option *ngFor="let category of categories" [value]="category._id">
+                {{ category.name }}
+              </option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Description</label>
+            <textarea class="form-control" name="description" rows="5" [(ngModel)]="product.description"></textarea>
+          </div>
+          <div class="form-group">
+            <label>Upload Image</label>
+            <input type="file" class="form-control-file" accept="image/*" name="file" (change)="fileChange($event)">
+          </div>
+          <button type="button" class="btn btn-success" (click)="post()" [disabled]="btnDisabled">Post</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+
+import { PostProductComponent } from './post-product.component';
+
+describe('PostProductComponent', () => {
+  let component: PostProductComponent;
+  let fixture: ComponentFixture<PostProductComponent>;
+
+  beforeEach(async(() => {
+    TestBed.configureTestingModule({
+      declarations: [ PostProductComponent ]
+    })
+    .compileComponents();
+  }));
+
+  beforeEach(() => {
+    fixture = TestBed.createComponent(PostProductComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+
+//post-products component.ts - Type Script file that contains code to render posted products to elearning application
+
+//including the required files and services
+import { Component, OnInit } from '@angular/core';
+
+import { Router } from '@angular/router';
+import { RestApiService } from '../rest-api.service';
+import { DataService } from '../data.service';
+
+//component specific details
+@Component({
+  selector: 'app-post-product',
+  templateUrl: './post-product.component.html',
+  styleUrls: ['./post-product.component.scss']
+})
+
+//exporting PostProduct component for reuse 
+export class PostProductComponent implements OnInit {
+
+  product = {
+    title: '',
+    price: 0,
+    categoryId: '',
+    description: '',
+    product_picture: null
+  };
+
+  categories: any;
+  btnDisabled = false;
+
+  constructor(
+    private data: DataService,
+    private rest: RestApiService,
+    private router: Router
+  ) { }
+
+  async ngOnInit() {
+    try {
+      const data = await this.rest.get(
+        'http://localhost:3030/api/categories'
+      );
+      data['success']
+        ? (this.categories = data['categories'])
+        : this.data.error(data['message']);
+    } catch (error) {
+      this.data.error(error['message']);
+    }
+  }
+
+  validate(product) {
+    if (product.title) {
+      if (product.price) {
+        if (product.categoryId) {
+          if (product.description) {
+            if (product.product_picture) {
+              return true;
+            } else {
+              this.data.error('Please select product image.');
+            }
+          } else {
+            this.data.error('Please enter description.');
+          }
+        } else {
+          this.data.error('Please select category.');
+        }
+      } else {
+        this.data.error('Please enter a price.');
+      }
+    } else {
+      this.data.error('Please enter a title.');
+    }
+  }
+
+  fileChange(event: any) {
+    this.product.product_picture = event.target.files[0];
+  }
+
+  async post() {
+    this.btnDisabled = true;
+    try {
+      if (this.validate(this.product)) {
+        const form = new FormData();
+        for (const key in this.product) {
+          if (this.product.hasOwnProperty(key)) {
+            if (key === 'product_picture') {
+              form.append(
+                'product_picture',
+                this.product.product_picture,
+                this.product.product_picture.name
+              );
+            } else {
+              form.append(key, this.product[key]);
+            }
+          }
+        }
+        const data = await this.rest.post(
+          'http://localhost:3030/api/seller/products',
+          form
+        );
+        data['success']
+          ? this.router.navigate(['/profile/myproducts'])
+            .then(() => this.data.success(data['message']))
+            .catch(error => this.data.error(error))
+          : this.data.error(data['message']);
+      }
+    } catch (error) {
+      this.data.error(error['message']);
+    }
+    this.btnDisabled = false;
+  }
+
+}
+
+<section id="product">
+  <div class="container-fluid p-5">
+    <app-message></app-message>
+    <div *ngIf="!product" class="m-auto">
+      <h1 class="text-center display-3 mt-5">
+        <i class="fa fa-spinner fa-spin"></i>
+      </h1>
+    </div>
+    <div *ngIf="product">
+      <div class="row">
+        <div class="col-lg-4">
+          <img [src]="product.image" alt="productImage" class="image img-thumbnail">
+        </div>
+        <div class="col-lg-5">
+          <div class="row">
+            <div class="col-6">
+              <h4>{{ product.title }}</h4>
+              <p class="m-0">
+                <small>by {{ product.owner.name }}</small>
+              </p>
+              <p class="m-0">
+                <small class="text-muted">{{ product.category.name }}</small>
+              </p>
+            </div>
+            <div class="col-6">
+              <ngb-rating [(rate)]="product.averageRating" [starTemplate]="t" [readonly]="true" max="5"></ngb-rating>
+            </div>
+          </div>
+          <hr>
+          <p class="lead">{{ product.description }}</p>
+        </div>
+        <div class="col-lg-3">
+          <div class="card bg-light">
+            <div class="card-body">
+              <h5 class="card-title">Price: {{ product.price | currency }}</h5>
+              <br>
+              <br>
+              <a class="btn btn-warning btn-block" (click)="addToCart()">Add to Cart</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="mt-5 ml-lg-5">
+          <h4>Reviews</h4>
+          <hr>
+          <div class="reviews">
+            <div *ngFor="let review of product.reviews" class="review">
+              <div class="p-3">
+                <img [src]="review.owner.picture" alt="" width="75px" class="rounded-circle">
+                <p class="lead d-inline ml-3">{{ review.owner.name }}</p>
+                <br>
+                <br>
+                <ngb-rating [(rate)]="review.rating" [starTemplate]="t" [readonly]="true" max="5"></ngb-rating>
+                <p class="ml-2 d-inline font-weight-bold">{{ review.title }}</p>
+                <p class="mt-3">{{ review.description }}</p>
+              </div>
+              <hr>
+            </div>
+            <div class="card bg-light my-5">
+              <div class="card-body">
+                <h4 class="card-title">Add a review</h4>
+                <hr>
+                <div class="form">
+                  <div class="form-group">
+                    <label>Title</label>
+                    <input type="text" name="title" class="form-control" [(ngModel)]="myReview.title">
+                  </div>
+                  <div class="form-group">
+                    <label>Description</label>
+                    <textarea class="form-control" rows="5" name="description" [(ngModel)]="myReview.description"></textarea>
+                  </div>
+                  <label>Rating</label>
+                  <br>
+                  <ngb-rating [(rate)]="myReview.rating" [starTemplate]="t" [readonly]="false" max="5"></ngb-rating>
+                  <br>
+                  <br>
+                  <button type="button" class="btn btn-info" (click)="postReview()" [disabled]="btnDisabled">Post Review</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<ng-template #t let-fill="fill">
+  <span *ngIf="fill === 100" class="star full">&#9733;</span>
+  <span *ngIf="fill === 0" class="star">&#9733;</span>
+  <span *ngIf="fill < 100 && fill > 0" class="star">
+    <span class="half" [style.width.%]="fill">&#9733;</span>&#9733;
+  </span>
+</ng-template>
+
+
+import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+
+import { ProductComponent } from './product.component';
+
+describe('ProductComponent', () => {
+  let component: ProductComponent;
+  let fixture: ComponentFixture<ProductComponent>;
+
+  beforeEach(async(() => {
+    TestBed.configureTestingModule({
+      declarations: [ ProductComponent ]
+    })
+    .compileComponents();
+  }));
+
+  beforeEach(() => {
+    fixture = TestBed.createComponent(ProductComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+
+//product component.ts - Type Script file that contains code to render products to elearning application
+
+//including the required files and services
+import { Component, OnInit } from '@angular/core';
+
+import { ActivatedRoute, Router } from '@angular/router';
+import { DataService } from '../data.service';
+import { RestApiService } from '../rest-api.service';
+
+//component specific details
+@Component({
+  selector: 'app-product',
+  templateUrl: './product.component.html',
+  styleUrls: ['./product.component.scss'],
+})
+
+//exporting Product component for reuse 
+export class ProductComponent implements OnInit {
+  myReview = {
+    title: '',
+    description: '',
+    rating: 0,
+  };
+  btnDisabled = false;
+
+  product: any;
+
+  constructor(
+    private activatedRoute: ActivatedRoute,
+    private data: DataService,
+    private rest: RestApiService,
+    private router: Router,
+  ) {}
+
+  ngOnInit() {
+    this.activatedRoute.params.subscribe(res => {
+      this.rest
+        .get(`http://localhost:3030/api/product/${res['id']}`)
+        .then(data => {
+          data['success']
+            ? (this.product = data['product'])
+            : this.router.navigate(['/']);
+        })
+        .catch(error => this.data.error(error['message']));
+    });
+  }
+
+  addToCart() {
+    this.data.addToCart(this.product)
+      ? this.data.success('Product successfully added to cart.')
+      : this.data.error('Product has already been added to cart.');
+  }
+
+  async postReview() {
+    this.btnDisabled = true;
+    try {
+      const data = await this.rest.post('http://localhost:3030/api/review', {
+        productId: this.product._id,
+        title: this.myReview.title,
+        description: this.myReview.description,
+        rating: this.myReview.rating,
+      });
+      data['success']
+        ? this.data.success(data['message'])
+        : this.data.error(data['message']);
+      this.btnDisabled = false;
+    } catch (error) {
+      this.data.error(error['message']);
+    }
+  }
+}
+
+<section id="profile">
+  <div class="container p-5">
+    <h4 class="display-4">My Profile</h4>
+    <hr>
+    <div *ngIf="!data.user" class="m-auto">
+      <h1 class="text-center display-3 mt-5">
+        <i class="fa fa-spinner fa-spin"></i>
+      </h1>
+    </div>
+    <div *ngIf="data.user" class="row mt-5">
+      <div class="col-md-3">
+        <img [src]="data.user.picture" alt="userimage" class="rounded-circle image">
+      </div>
+      <div class="col-md-8 ml-3">
+        <p id="name" class="lead">{{ data.user.name }}</p>
+        <a routerLink="/profile/orders" class="btn btn-warning">My Orders</a>
+        <br>
+        <br>
+        <a routerLink="/profile/settings" class="btn btn-warning">Change Account Settings</a>
+        <br>
+        <br>
+        <a routerLink="/profile/address" class="btn btn-warning">Change Shipping Address</a>
+        <br>
+        <br>
+        <div *ngIf="data.user.isSeller">
+          <p class="lead">Seller Actions</p>
+          <hr>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <a routerLink="/profile/postproduct" class="btn btn-outline-success btn-block">Post Product for Sale</a>
+            </div>
+            <div class="col-md-6">
+              <a routerLink="/profile/myproducts" class="btn btn-outline-info btn-block">My Products</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+#name {
+  font-size: 2rem;
+}
+
+import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+
+import { ProfileComponent } from './profile.component';
+
+describe('ProfileComponent', () => {
+  let component: ProfileComponent;
+  let fixture: ComponentFixture<ProfileComponent>;
+
+  beforeEach(async(() => {
+    TestBed.configureTestingModule({
+      declarations: [ ProfileComponent ]
+    })
+    .compileComponents();
+  }));
+
+  beforeEach(() => {
+    fixture = TestBed.createComponent(ProfileComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+
+//Profile  component.ts - Type Script file that contains code to render profile details to elearning application
+
+//including the required files and services
+import { Component, OnInit } from '@angular/core';
+
+import { DataService } from '../data.service';
+
+//component specific details
+@Component({
+  selector: 'app-profile',
+  templateUrl: './profile.component.html',
+  styleUrls: ['./profile.component.scss']
+})
+
+//exporting Profile component for reuse 
+export class ProfileComponent implements OnInit {
+
+  constructor(private data: DataService) { }
+
+  ngOnInit() {
+  }
+
+}
+
+<section id="registrationPage">
+  <div class="container p-5">
+    <div class="row mt-5">
+      <div class="col-lg-4 offset-lg-4">
+        <app-message></app-message>
+        <div class="card bg-light">
+          <div class="card-body">
+            <h4 class="text-center">Registration</h4>
+            <hr>
+            <form>
+              <div class="form-group">
+                <label class="form-control-label">Name</label>
+                <input type="text" name="name" class="form-control" [(ngModel)]="name">
+              </div>
+              <div class="form-group">
+                <label class="form-control-label">Email</label>
+                <input type="email" name="email" class="form-control" [(ngModel)]="email">
+              </div>
+              <div class="form-group">
+                <label class="form-control-label">Password</label>
+                <input type="password" name="password" class="form-control" [(ngModel)]="password">
+              </div>
+              <div class="form-group">
+                <label class="form-control-label">Confirm Password</label>
+                <input type="password" name="password1" class="form-control" [(ngModel)]="password1">
+              </div>
+              <div class="form-check">
+                <label class="form-check-label">
+                  <input type="checkbox" name="isSeller" class="form-check-input" [(ngModel)]="isSeller"> Register as Seller
+                </label>
+              </div>
+              <hr>
+              <button type="button" class="btn btn-primary btn-block" (click)="register()" [disabled]="btnDisabled">Register</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+
+import { RegistrationComponent } from './registration.component';
+
+describe('RegistrationComponent', () => {
+  let component: RegistrationComponent;
+  let fixture: ComponentFixture<RegistrationComponent>;
+
+  beforeEach(async(() => {
+    TestBed.configureTestingModule({
+      declarations: [ RegistrationComponent ]
+    })
+    .compileComponents();
+  }));
+
+  beforeEach(() => {
+    fixture = TestBed.createComponent(RegistrationComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+
+//Registration component.ts - Type Script file that contains code to render Registration/SignUp feature to elearning application
+
+//including the required files and services
+import { Component, OnInit } from '@angular/core';
+
+import { RestApiService } from '../rest-api.service';
+import { DataService } from '../data.service';
+import { Router } from '@angular/router';
+
+//component specific details
+@Component({
+  selector: 'app-registration',
+  templateUrl: './registration.component.html',
+  styleUrls: ['./registration.component.scss'],
+})
+
+//exporting Registration component for reuse 
+export class RegistrationComponent implements OnInit {
+  name = '';
+  email = '';
+  password = '';
+  password1 = '';
+  isSeller = false;
+
+  btnDisabled = false;
+
+  constructor(
+    private router: Router,
+    private data: DataService,
+    private rest: RestApiService,
+  ) {}
+
+  ngOnInit() {}
+
+  validate() {
+    if (this.name) {
+      if (this.email) {
+        if (this.password) {
+          if (this.password1) {
+            if (this.password === this.password1) {
+              return true;
+            } else {
+              this.data.error('Passwords do not match.');
+            }
+          } else {
+            this.data.error('Confirmation Password is not entered');
+          }
+        } else {
+          this.data.error('Password is not entered');
+        }
+      } else {
+        this.data.error('Email is not entered.');
+      }
+    } else {
+      this.data.error('Name is not entered.');
+    }
+  }
+
+  async register() {
+    this.btnDisabled = true;
+    try {
+      if (this.validate()) {
+        const data = await this.rest.post(
+          'http://localhost:3030/api/accounts/signup',
+          {
+            name: this.name,
+            email: this.email,
+            password: this.password,
+            isSeller: this.isSeller,
+          },
+        );
+        if (data['success']) {
+          localStorage.setItem('token', data['token']);
+          await this.data.getProfile();
+          this.data.success('Registration successful!');
+        } else {
+          this.data.error(data['message']);
+        }
+      }
+    } catch (error) {
+      this.data.error(error['message']);
+    }
+    this.btnDisabled = false;
+  }
+}
+
+import { TestBed, inject } from '@angular/core/testing';
+
+import { RestApiService } from './rest-api.service';
+
+describe('RestApiService', () => {
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      providers: [RestApiService]
+    });
+  });
+
+  it('should be created', inject([RestApiService], (service: RestApiService) => {
+    expect(service).toBeTruthy();
+  }));
+});
+
+//rest-api.service.ts - Type script file to provide REST(GET,POST) Services in the elearning application 
+
+
+//including required files and services 
+import { Injectable } from '@angular/core';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+
+//exporting the RestAPi Service 
+@Injectable()
+export class RestApiService {
+
+  constructor(private http: HttpClient) { }
+
+  getHeaders() {
+    const token = localStorage.getItem('token');
+    return token ? new HttpHeaders().set('Authorization', token) : null;
+  }
+
+  get(link: string) {
+    return this.http.get(link, { headers: this.getHeaders() }).toPromise();
+  }
+
+  post(link: string, body: any) {
+    return this.http.post(link, body, { headers: this.getHeaders() }).toPromise();
+  }
+}
+
+<section id="search">
+  <div class="container p-3 p-md-5">
+    <app-message></app-message>
+    <div *ngIf="!content" class="m-auto">
+      <h1 class="text-center display-3 mt-5">
+        <i class="fa fa-spinner fa-spin"></i>
+      </h1>
+    </div>
+    <h3 *ngIf="content && !content.nbHits" class="display-2 text-center mt-5">No Results</h3>
+    <div *ngIf="content && content.nbHits">
+      <p>{{ lower }}-{{ upper }} of {{ content.nbHits }} results for
+        <span class="text-warning">"{{ query }}"</span>
+      </p>
+      <hr>
+      <div class="product" *ngFor="let product of content.hits">
+        <div class="row">
+          <div class="col-5 col-md-2">
+            <a routerLink="/product/{{ product.objectID }}">
+              <img [src]="product.image" alt="productImage" class="img-fluid img-thumbnail">
+            </a>
+          </div>
+          <div class="col-5 col-md-8">
+            <div class="row">
+              <div class="col-12 col-md-6">
+                <h5>
+                  <a routerLink="/product/{{ product.objectID }}">{{ product.title }}</a>
+                </h5>
+                <p>
+                  <small>by {{ product.owner.name }}</small>
+                </p>
+                <p>{{ product.price | currency }}</p>
+              </div>
+              <div class="col-md-6">
+                <ngb-rating [(rate)]="product.averageRating" [starTemplate]="t" [readonly]="true" max="5"></ngb-rating>
+              </div>
+            </div>
+          </div>
+        </div>
+        <hr>
+      </div>
+      <ngb-pagination [collectionSize]="content.nbHits" [pageSize]="20" [(page)]="page" (pageChange)="getProducts()"></ngb-pagination>
+    </div>
+  </div>
+</section>
+
+<ng-template #t let-fill="fill">
+  <span *ngIf="fill === 100" class="star full">&#9733;</span>
+  <span *ngIf="fill === 0" class="star">&#9733;</span>
+  <span *ngIf="fill < 100 && fill > 0" class="star">
+    <span class="half" [style.width.%]="fill">&#9733;</span>&#9733;
+  </span>
+</ng-template>
+
+
+import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+
+import { SearchComponent } from './search.component';
+
+describe('SearchComponent', () => {
+  let component: SearchComponent;
+  let fixture: ComponentFixture<SearchComponent>;
+
+  beforeEach(async(() => {
+    TestBed.configureTestingModule({
+      declarations: [ SearchComponent ]
+    })
+    .compileComponents();
+  }));
+
+  beforeEach(() => {
+    fixture = TestBed.createComponent(SearchComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+
+//Search component.ts - Type Script file that contains code to render seareched products to elearning application
+
+//including the required files and services
+import { Component, OnInit } from '@angular/core';
+
+import { ActivatedRoute } from '@angular/router';
+import { DataService } from '../data.service';
+import { RestApiService } from '../rest-api.service';
+
+//component specific details 
+@Component({
+  selector: 'app-search',
+  templateUrl: './search.component.html',
+  styleUrls: ['./search.component.scss'],
+})
+
+//exporting Serach Component
+export class SearchComponent implements OnInit {
+  query: string;
+  page = 1;
+
+  content: any;
+
+  constructor(
+    private activatedRoute: ActivatedRoute,
+    private data: DataService,
+    private rest: RestApiService,
+  ) {}
+
+  ngOnInit() {
+    this.activatedRoute.params.subscribe(res => {
+      this.query = res['query'];
+      this.page = 1;
+      this.getProducts();
+    });
+  }
+
+  get lower() {
+    return 1 + this.content.hitsPerPage * this.content.page;
+  }
+
+  get upper() {
+    return Math.min(
+      this.content.hitsPerPage * (this.content.page + 1),
+      this.content.nbHits,
+    );
+  }
+
+  async getProducts() {
+    this.content = null;
+    try {
+      const data = await this.rest.get(
+        `http://localhost:3030/api/search?query=${this.query}&page=${this.page -
+          1}`,
+      );
+      data['success']
+        ? (this.content = data['content'])
+        : this.data.error(data['message']);
+    } catch (error) {
+      this.data.error(error['message']);
+    }
+  }
+}
+
+<section id="settings">
+  <div class="container p-5">
+    <h4 class="display-4">My Account Settings</h4>
+    <hr>
+    <app-message></app-message>
+    <div *ngIf="!currentSettings" class="m-auto">
+      <h1 class="text-center display-3 mt-5">
+        <i class="fa fa-spinner fa-spin"></i>
+      </h1>
+    </div>
+    <div *ngIf="currentSettings" class="card bg-light">
+      <div class="card-body">
+        <form>
+          <div class="form-group">
+            <label class="form-control-label">Name</label>
+            <input type="text" name="name" class="form-control" [(ngModel)]="currentSettings.name">
+          </div>
+          <div class="form-group">
+            <label class="form-control-label">Email</label>
+            <input type="email" name="email" class="form-control" [(ngModel)]="currentSettings.email">
+          </div>
+          <div class="form-check">
+            <label class="form-check-label">
+              <input type="checkbox" name="isSeller" class="form-check-input" [(ngModel)]="currentSettings.isSeller"> Is Seller
+            </label>
+          </div>
+          <div class="form-group">
+            <label class="form-control-label">New Password</label>
+            <input type="password" name="newPwd" class="form-control" [(ngModel)]="currentSettings.newPwd">
+          </div>
+          <div class="form-group">
+            <label class="form-control-label">Confirm Password</label>
+            <input type="password" name="pwdConfirm" class="form-control" [(ngModel)]="currentSettings.pwdConfirm">
+          </div>
+          <button type="button" class="btn btn-danger" (click)="update()" [disabled]="btnDisabled">Update</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+import { async, ComponentFixture, TestBed } from '@angular/core/testing';
+
+import { SettingsComponent } from './settings.component';
+
+describe('SettingsComponent', () => {
+  let component: SettingsComponent;
+  let fixture: ComponentFixture<SettingsComponent>;
+
+  beforeEach(async(() => {
+    TestBed.configureTestingModule({
+      declarations: [ SettingsComponent ]
+    })
+    .compileComponents();
+  }));
+
+  beforeEach(() => {
+    fixture = TestBed.createComponent(SettingsComponent);
+    component = fixture.componentInstance;
+    fixture.detectChanges();
+  });
+
+  it('should create', () => {
+    expect(component).toBeTruthy();
+  });
+});
+
+//setting component.ts - Type Script file that contains code to provide seettings  to elearning application
+
+//including the required files and services
+import { Component, OnInit } from '@angular/core';
+
+import { DataService } from '../data.service';
+import { RestApiService } from '../rest-api.service';
+
+//componnet specific details 
+@Component({
+  selector: 'app-settings',
+  templateUrl: './settings.component.html',
+  styleUrls: ['./settings.component.scss']
+})
+
+//exporting settings component 
+export class SettingsComponent implements OnInit {
+  btnDisabled = false;
+  currentSettings: any;
+
+  constructor(private data: DataService, private rest: RestApiService) { }
+
+  async ngOnInit() {
+    try {
+      if (!this.data.user) {
+        await this.data.getProfile();
+      }
+      this.currentSettings = Object.assign({
+        newPwd: '',
+        pwdConfirm: ''
+      }, this.data.user);
+    } catch (error) {
+      this.data.error(error);
+    }
+  }
+
+  validate(settings) {
+    if (settings['name']) {
+      if (settings['email']) {
+        if (settings['newPwd']) {
+          if (settings['pwdConfirm']) {
+            if (settings['newPwd'] === settings['pwdConfirm']) {
+              return true;
+            } else {
+              this.data.error('Passwords do not match.');
+            }
+          } else {
+            this.data.error('Please enter confirmation password.');
+          }
+        } else {
+          if (!settings['pwdConfirm']) {
+            return true;
+          } else {
+            this.data.error('Please enter new password.');
+          }
+        }
+      } else {
+        this.data.error('Please enter your email.');
+      }
+    } else {
+      this.data.error('Please enter your name.');
+    }
+  }
+
+  async update() {
+    this.btnDisabled = true;
+    try {
+      if (this.validate(this.currentSettings)) {
+        const data = await this.rest.post(
+          'http://localhost:3030/api/accounts/profile',
+          {
+            name: this.currentSettings['name'],
+            email: this.currentSettings['email'],
+            password: this.currentSettings['newPwd'],
+            isSeller: this.currentSettings['isSeller']
+          }
+        );
+
+        data['success']
+          ? (this.data.getProfile(), this.data.success(data['message']))
+          : this.data.error(data['message']);
+      }
+    } catch (error) {
+      this.data.error(error['message']);
+    }
+    this.btnDisabled = false;
+  }
+}
